@@ -33,7 +33,7 @@ sources:
       LET failed_login = SELECT grok(grok=SSHGrok, data=Line) AS FailedEvent,
             Line as FailedLine
         FROM watch_syslog(filename=syslogAuthLogPath)
-        WHERE FailedEvent.program = "sshd" AND FailedEvent.event = "Failed"
+        WHERE FailedEvent.program =~ "^sshd(-session)?$" AND FailedEvent.event = "Failed"
               AND FailedEvent.method = "password"
 
       LET last_failed_events = SELECT * FROM fifo(
@@ -43,7 +43,7 @@ sources:
 
       LET success_login = SELECT grok(grok=SSHGrok, data=Line) AS Event, Line
         FROM watch_syslog(filename=syslogAuthLogPath)
-        WHERE Event.program = "sshd" AND Event.event = "Accepted"
+        WHERE Event.program =~ "^sshd(-session)?$" AND Event.event = "Accepted"
               AND Event.method = "password"
 
       SELECT Event, Line, {

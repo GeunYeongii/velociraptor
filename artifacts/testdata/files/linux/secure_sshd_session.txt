@@ -1,0 +1,4 @@
+Dec 30 10:11:10 host1 sshd[1233]: Failed password for root from 192.0.2.10 port 51120 ssh2
+Dec 30 10:11:12 host1 sshd-session[1234]: Accepted password for root from 192.0.2.10 port 51122 ssh2
+Dec 30 10:12:30 host1 sshd-session[1240]: Accepted publickey for admin from 2001:db8::10 port 51130 ssh2: ED25519 SHA256:abcdef
+Dec 30 10:13:00 host1 sshd-other[1250]: Accepted password for bob from 192.0.2.11 port 51140 ssh2

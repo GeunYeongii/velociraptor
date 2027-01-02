@@ -1,0 +1,13 @@
+Queries:
+  # Since OpenSSH 9.8 logins are logged by sshd-session instead of sshd.
+  # Time is left out because syslog lines have no year.
+  - SELECT IP, Result, Method, AttemptedUser
+    FROM Artifact.Linux.Syslog.SSHLogin(
+      syslogAuthLogPath=srcDir + '/artifacts/testdata/files/linux/secure_sshd_session.txt')
+
+  - |
+    LET _ <= mock(plugin='watch_syslog', results=[
+      dict(Line='Dec 30 10:11:12 host1 sshd-session[1234]: Accepted password for root from 192.0.2.10 port 51122 ssh2')])
+
+  - SELECT User, Method, SourceIP, Pid
+    FROM Artifact.Linux.Events.SSHLogin()
